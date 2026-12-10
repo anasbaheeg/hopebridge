@@ -15,10 +15,10 @@ router.post("/login", login);
 
 router.post("/logout", logout);
 
-module.exports = router;
 router.get("/check", authMiddleware, (req, res) => {
 res.status(200).json({
 message: "You are logged in",
 user: req.user
 });
 });
+module.exports = router;
