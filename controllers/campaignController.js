@@ -81,4 +81,29 @@ console.log(error);
 res.status(500).json({ message: "Campaign review failed" });
 }
 };
-module.exports = { submitCampaign, getPendingCampaigns, reviewCampaign };
+
+const getApprovedCampaigns = async (req, res) => {
+try {
+
+const [campaigns] = await db.query(`
+SELECT campaigns.id, users.username AS patient_name, categories.name AS category,
+campaigns.hospital_name, campaigns.goal_amount, campaigns.story,
+campaigns.created_at, COALESCE(SUM(donations.amount), 0) AS raised_amount
+FROM campaigns
+JOIN users ON campaigns.patient_id = users.id
+JOIN categories ON campaigns.category_id = categories.id
+LEFT JOIN donations ON campaigns.id = donations.campaign_id
+WHERE campaigns.status = 'approved'
+GROUP BY campaigns.id, users.username, categories.name, campaigns.hospital_name,
+campaigns.goal_amount, campaigns.story, campaigns.created_at
+`);
+
+res.status(200).json(campaigns);
+
+} catch (error) {
+console.log(error);
+res.status(500).json({ message: "Failed to get approved campaigns" });
+}
+};
+
+module.exports = { submitCampaign, getPendingCampaigns, reviewCampaign, getApprovedCampaigns };
