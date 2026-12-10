@@ -82,10 +82,12 @@ res.status(500).json({ message: "Campaign review failed" });
 }
 };
 
+
 const getApprovedCampaigns = async (req, res) => {
 try {
+const { search, category_id } = req.query;
 
-const [campaigns] = await db.query(`
+let query = `
 SELECT campaigns.id, users.username AS patient_name, categories.name AS category,
 campaigns.hospital_name, campaigns.goal_amount, campaigns.story,
 campaigns.created_at, COALESCE(SUM(donations.amount), 0) AS raised_amount
@@ -94,16 +96,58 @@ JOIN users ON campaigns.patient_id = users.id
 JOIN categories ON campaigns.category_id = categories.id
 LEFT JOIN donations ON campaigns.id = donations.campaign_id
 WHERE campaigns.status = 'approved'
+`;
+
+const values = [];
+if (search) {
+query += `
+AND (users.username LIKE ? OR campaigns.hospital_name LIKE ?
+OR campaigns.story LIKE ?)
+`;
+values.push(`%${search}%`, `%${search}%`, `%${search}%`);
+}
+if (category_id) {
+query += " AND campaigns.category_id = ?";
+values.push(category_id);
+}
+query += `
 GROUP BY campaigns.id, users.username, categories.name, campaigns.hospital_name,
 campaigns.goal_amount, campaigns.story, campaigns.created_at
-`);
-
+ORDER BY campaigns.created_at DESC
+`;
+const [campaigns] = await db.query(query, values);
 res.status(200).json(campaigns);
-
 } catch (error) {
 console.log(error);
 res.status(500).json({ message: "Failed to get approved campaigns" });
 }
 };
 
-module.exports = { submitCampaign, getPendingCampaigns, reviewCampaign, getApprovedCampaigns };
+
+const getPatientCampaigns = async (req, res) => {
+try {
+const [campaigns] = await db.query(
+`SELECT campaigns.id, categories.name AS category,
+campaigns.hospital_name, campaigns.goal_amount, campaigns.story,
+campaigns.status, campaigns.admin_notes, campaigns.created_at,
+COALESCE(SUM(donations.amount), 0) AS raised_amount
+FROM campaigns
+JOIN categories ON campaigns.category_id = categories.id
+LEFT JOIN donations ON campaigns.id = donations.campaign_id
+WHERE campaigns.patient_id = ?
+GROUP BY campaigns.id, categories.name, campaigns.hospital_name,
+campaigns.goal_amount, campaigns.story, campaigns.status,
+campaigns.admin_notes, campaigns.created_at
+ORDER BY campaigns.created_at DESC`,
+[req.user.id]
+);
+res.status(200).json(campaigns);
+} catch (error) {
+console.log(error);
+res.status(500).json({ message: "Failed to get your campaigns" });
+}
+};
+
+
+
+module.exports = { submitCampaign, getPendingCampaigns, reviewCampaign, getApprovedCampaigns, getPatientCampaigns };
