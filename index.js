@@ -1,5 +1,7 @@
 const authRoutes = require("./routes/authRoutes.js");
+const donationRoutes = require("./routes/donationRoutes.js");
 const campaignRoutes = require("./routes/campaignRoutes.js");
+
 const express = require("express");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
@@ -16,7 +18,7 @@ credentials: true
 
 app.use("/api/auth", authRoutes);
 app.use("/api/campaigns", campaignRoutes);
-
+app.use("/api/donations", donationRoutes);
 app.get("/", (req, res) => {
 res.send("Welcome to HopeBridge API");
 });
