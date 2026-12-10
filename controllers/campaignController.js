@@ -38,4 +38,47 @@ res.status(500).json({ message: "Campaign submission failed" });
 }
 };
 
-module.exports = { submitCampaign };
+const getPendingCampaigns = async (req, res) => {
+try {
+const [campaigns] = await db.query(
+"SELECT campaigns.id, users.username AS patient_name, categories.name AS category, campaigns.hospital_name, campaigns.goal_amount, campaigns.story, campaigns.created_at FROM campaigns JOIN users ON campaigns.patient_id = users.id JOIN categories ON campaigns.category_id = categories.id WHERE campaigns.status = 'pending'"
+);
+
+res.status(200).json(campaigns);
+
+} catch (error) {
+console.log(error);
+res.status(500).json({ message: "Failed to get pending campaigns" });
+}
+};
+const reviewCampaign = async (req, res) => {
+try {
+const { status, admin_notes } = req.body;
+const campaignId = req.params.id;
+
+if (status !== "approved" && status !== "rejected") {
+return res.status(400).json({ message: "Invalid review status" });
+}
+
+const [campaigns] = await db.query(
+"SELECT id FROM campaigns WHERE id = ? AND status = 'pending'",
+[campaignId]
+);
+
+if (campaigns.length === 0) {
+return res.status(404).json({ message: "Pending campaign not found" });
+}
+
+await db.query(
+"UPDATE campaigns SET status = ?, admin_notes = ?, reviewed_by = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?",
+[status, admin_notes || null, req.user.id, campaignId]
+);
+
+res.status(200).json({ message: "Campaign " + status + " successfully" });
+
+} catch (error) {
+console.log(error);
+res.status(500).json({ message: "Campaign review failed" });
+}
+};
+module.exports = { submitCampaign, getPendingCampaigns, reviewCampaign };
