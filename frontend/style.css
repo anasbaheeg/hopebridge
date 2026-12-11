@@ -1,0 +1,150 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+h1 {
+    color: #245b75;
+}
+
+nav {
+    background-color: #245b75;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+.about {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.about h2 {
+    color: #245b75;
+}
+
+.about p {
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.6;
+}
+footer {
+    background-color: #245b75;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+.campaigns {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.filters {
+    margin-top: 30px;
+}
+
+.filters input,
+.filters select {
+    padding: 12px;
+    margin: 5px;
+    width: 200px;
+}
+
+.filters button {
+    padding: 12px 20px;
+    background-color: #245b75;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+.campaign-list {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.campaign-card {
+    background-color: white;
+    padding: 25px;
+    width: 300px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #ccc;
+}
+
+.campaign-card button {
+    background-color: #245b75;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+
+.campaign-details {
+text-align: center;
+background-color: white;
+max-width: 700px;
+margin: 50px auto;
+padding: 40px;
+border-radius: 8px;
+box-shadow: 0 2px 8px #ccc;
+}
+
+.campaign-details h1 {
+color: #245b75;
+}
+
+.campaign-details p {
+line-height: 1.6;
+margin-bottom: 20px;
+}
+
+
+.login {
+text-align: center;
+background-color: white;
+max-width: 400px;
+margin: 50px auto;
+padding: 30px;
+border-radius: 8px;
+box-shadow: 0 2px 8px #ccc;
+}
+
+.login form {
+display: flex;
+flex-direction: column;
+}
+
+.login label {
+text-align: left;
+margin-top: 15px;
+}
+
+.login input {
+padding: 12px;
+margin-top: 5px;
+}
+
+.login button {
+margin-top: 20px;
+padding: 12px;
+background-color: #245b75;
+color: white;
+border: none;
+cursor: pointer;
+}
+
+.login p {
+margin-top: 20px;
+}
