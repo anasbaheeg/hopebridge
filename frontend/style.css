@@ -271,3 +271,53 @@ background-color: white;
 padding: 15px;
 border: 1px solid #ddd;
 } 
+.submit-campaign {
+text-align: center;
+background-color: white;
+max-width: 500px;
+margin: 50px auto;
+padding: 30px;
+border-radius: 8px;
+box-shadow: 0 2px 8px #ccc;
+}
+
+.submit-campaign form {
+display: flex;
+flex-direction: column;
+}
+
+.submit-campaign label {
+text-align: left;
+margin-top: 15px;
+}
+
+.submit-campaign input,
+.submit-campaign select,
+.submit-campaign textarea {
+padding: 12px;
+margin-top: 5px;
+}
+
+.submit-campaign textarea {
+height: 120px;
+}
+
+.submit-campaign button {
+margin-top: 20px;
+padding: 12px;
+background-color: #245b75;
+color: white;
+border: none;
+cursor: pointer;
+}
+
+.my-campaigns,
+.received-donations {
+text-align: center;
+padding: 50px 20px;
+}
+
+#campaign-list,
+#donations-list {
+margin-top: 30px;
+}

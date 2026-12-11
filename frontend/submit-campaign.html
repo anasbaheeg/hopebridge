@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Submit Campaign - HopeBridge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+<h2>HopeBridge</h2>
+<div>
+<a href="patient-dashboard.html">Dashboard</a>
+<a href="my-campaigns.html">My Campaigns</a>
+<a href="account.html">My Account</a>
+</div>
+</nav>
+<section class="submit-campaign">
+<h1>Submit a Medical Funding Request</h1>
+<form>
+<label>Medical Category</label>
+<select name="category_id" required>
+<option value="">Select category</option>
+</select>
+<label>Hospital Name</label>
+<input type="text" name="hospital_name" placeholder="Enter hospital name" required>
+<label>Funding Goal</label>
+<input type="number" name="goal_amount" placeholder="Enter funding goal" required>
+<label>Medical Story</label>
+<textarea name="story" placeholder="Explain your medical funding request" required></textarea>
+<button type="submit">Submit Request</button>
+</form>
+</section>
+</body>
+</html>
