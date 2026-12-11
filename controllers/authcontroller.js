@@ -97,4 +97,30 @@ sameSite: "lax"
 res.status(200).json({ message: "Logged out successfully" });
 };
 
-module.exports = { register, login, logout };
+const updateAccount = async (req, res) => {
+try {
+const { username, email } = req.body;
+if (!username || !email) {
+return res.status(400).json({ message: "Please provide a username and email" });
+}
+const [users] = await db.query(
+"SELECT id FROM users WHERE email = ? AND id != ?",
+[email, req.user.id]
+);
+
+if (users.length > 0) {
+return res.status(409).json({ message: "Email already registered" });
+}
+await db.query(
+"UPDATE users SET username = ?, email = ? WHERE id = ?",
+[username, email, req.user.id]
+);
+res.status(200).json({ message: "Account updated successfully" });
+} catch (error) {
+console.log(error);
+res.status(500).json({ message: "Account update failed" });
+}
+};
+
+
+module.exports = { register, login, logout, updateAccount };

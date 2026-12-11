@@ -6,7 +6,8 @@ const router = express.Router();
 const {
 register,
 login,
-logout
+logout,
+updateAccount
 } = require("../controllers/authController.js");
 
 router.post("/register", register);
@@ -15,10 +16,11 @@ router.post("/login", login);
 
 router.post("/logout", logout);
 
-module.exports = router;
 router.get("/check", authMiddleware, (req, res) => {
 res.status(200).json({
 message: "You are logged in",
 user: req.user
 });
 });
+router.put("/account", authMiddleware, updateAccount);
+module.exports = router;
