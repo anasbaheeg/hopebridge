@@ -24,4 +24,16 @@ res.status(500).json({ message: "Failed to create category" });
 }
 };
 
-module.exports = { createCategory };
+
+const getCategories = async (req, res) => {
+try {
+const [categories] = await db.query("SELECT * FROM categories");
+
+res.status(200).json(categories);
+
+} catch (error) {
+res.status(500).json({ message: "Failed to get categories" });
+}
+};
+
+module.exports = { createCategory, getCategories };
