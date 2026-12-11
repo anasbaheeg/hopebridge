@@ -148,3 +148,126 @@ cursor: pointer;
 .login p {
 margin-top: 20px;
 }
+
+
+.signup {
+text-align: center;
+background-color: white;
+max-width: 400px;
+margin: 50px auto;
+padding: 30px;
+border-radius: 8px;
+box-shadow: 0 2px 8px #ccc;
+}
+
+.signup form {
+display: flex;
+flex-direction: column;
+}
+
+.signup label {
+text-align: left;
+margin-top: 15px;
+}
+
+.signup input,
+.signup select {
+padding: 12px;
+margin-top: 5px;
+}
+
+.signup button {
+margin-top: 20px;
+padding: 12px;
+background-color: #245b75;
+color: white;
+border: none;
+cursor: pointer;
+}
+
+.signup p {
+margin-top: 20px;
+}
+
+
+
+.dashboard {
+text-align: center;
+padding: 50px 20px;
+}
+
+.dashboard-options {
+display: flex;
+justify-content: center;
+gap: 25px;
+flex-wrap: wrap;
+margin-top: 40px;
+}
+
+.dashboard-card {
+background-color: white;
+width: 250px;
+padding: 25px;
+border-radius: 8px;
+box-shadow: 0 2px 8px #ccc;
+}
+
+.dashboard-card h3 {
+color: #245b75;
+}
+
+.dashboard-card p {
+line-height: 1.5;
+margin-bottom: 25px;
+}
+.account {
+text-align: center;
+background-color: white;
+max-width: 400px;
+margin: 50px auto;
+padding: 30px;
+border-radius: 8px;
+box-shadow: 0 2px 8px #ccc;
+}
+
+.account form {
+display: flex;
+flex-direction: column;
+}
+
+.account label {
+text-align: left;
+margin-top: 15px;
+}
+
+.account input {
+padding: 12px;
+margin-top: 5px;
+}
+
+.account button {
+margin-top: 20px;
+padding: 12px;
+background-color: #245b75;
+color: white;
+border: none;
+cursor: pointer;
+}
+
+.history {
+text-align: center;
+padding: 50px 20px;
+}
+
+.history table {
+width: 80%;
+margin: 30px auto;
+border-collapse: collapse;
+background-color: white;
+}
+
+.history th,
+.history td {
+padding: 15px;
+border: 1px solid #ddd;
+} 
