@@ -1,6 +1,8 @@
 const campaignInfo = document.getElementById("campaign-info");
 const parameters = new URLSearchParams(window.location.search);
 const campaignId = parameters.get("id");
+const donateButton = document.getElementById("donate-button");
+donateButton.href = "donate?id=" + campaignId;
 console.log("Full page URL:", window.location.href);
 console.log("URL search parameters:", window.location.search);
 async function loadCampaign() {
