@@ -61,7 +61,7 @@ card.innerHTML = `
 <p>Hospital: ${campaign.hospital_name}</p>
 <p>Goal: ${campaign.goal_amount}</p>
 <p>Raised: ${campaign.raised_amount}</p>
-<a href="campaign-details.html?id=${campaign.id}" class="button">View Details</a>
+<a href="campaign-details?id=${campaign.id}" class="button">View Details</a>
 `;
 
 campaignList.appendChild(card);
