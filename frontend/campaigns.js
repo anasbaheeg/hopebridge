@@ -63,15 +63,12 @@ card.innerHTML = `
 <p>Raised: ${campaign.raised_amount}</p>
 <a href="campaign-details?id=${campaign.id}" class="button">View Details</a>
 `;
-
 campaignList.appendChild(card);
 });
-
 } catch (error) {
 campaignList.innerHTML = "<p>Could not load campaigns.</p>";
 }
 }
-
 searchButton.addEventListener("click", loadCampaigns);
 
 loadCategories();
