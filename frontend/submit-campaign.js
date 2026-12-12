@@ -3,7 +3,7 @@ const categorySelect = document.querySelector("select");
 
 async function loadCategories() {
 try {
-const response = await fetch("http://localhost:3000/api/categories");
+const response = await fetch("https://localhost:3000/api/categories");
 const categories = await response.json();
 
 categories.forEach(function(category) {
@@ -27,7 +27,7 @@ const goal_amount = form.goal_amount.value;
 const story = form.story.value;
 
 try {
-const response = await fetch("http://localhost:3000/api/campaigns", {
+const response = await fetch("https://localhost:3000/api/campaigns", {
 method: "POST",
 headers: {
 "Content-Type": "application/json"

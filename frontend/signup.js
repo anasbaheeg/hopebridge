@@ -6,7 +6,7 @@ const email = form.email.value;
 const password = form.password.value;
 const role = form.role.value;
 try {
-const response = await fetch("http://localhost:3000/api/auth/register", {
+const response = await fetch("https://localhost:3000/api/auth/register", {
 method: "POST",
 headers: {
 "Content-Type": "application/json"

@@ -7,7 +7,7 @@ const username = form.username.value;
 const email = form.email.value;
 
 try {
-const response = await fetch("http://localhost:3000/api/auth/account", {
+const response = await fetch("https://localhost:3000/api/auth/account", {
 method: "PUT",
 headers: {
 "Content-Type": "application/json"

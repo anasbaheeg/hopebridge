@@ -1,7 +1,7 @@
 const campaignList = document.getElementById("campaign-list");
 async function loadCampaigns() {
 try {
-const response = await fetch("http://localhost:3000/api/campaigns/my-campaigns", {
+const response = await fetch("https://localhost:3000/api/campaigns/my-campaigns", {
 credentials: "include"
 });
 const campaigns = await response.json();

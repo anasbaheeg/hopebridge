@@ -3,7 +3,7 @@ const pendingList = document.getElementById("pending-list");
 
 async function loadPendingCampaigns() {
 try {
-const response = await fetch("http://localhost:3000/api/campaigns/pending", {
+const response = await fetch("https://localhost:3000/api/campaigns/pending", {
 credentials: "include"
 });
 
@@ -45,7 +45,7 @@ async function reviewCampaign(id, status) {
 const admin_notes = prompt("Enter review notes (optional):");
 
 try {
-const response = await fetch("http://localhost:3000/api/campaigns/" + id + "/review", {
+const response = await fetch("https://localhost:3000/api/campaigns/" + id + "/review", {
 method: "PATCH",
 headers: {
 "Content-Type": "application/json"

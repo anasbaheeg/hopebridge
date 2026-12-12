@@ -1,4 +1,3 @@
-
 const { db } = require("../db.js");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
@@ -66,7 +65,7 @@ process.env.JWT_SECRET,
 
 res.cookie("token", token, {
 httpOnly: true,
-secure: process.env.NODE_ENV === "production",
+secure: true,
 sameSite: "lax",
 maxAge: 60 * 60 * 1000
 });
@@ -90,7 +89,7 @@ res.status(500).json({ message: "Login failed" });
 const logout = (req, res) => {
 res.clearCookie("token", {
 httpOnly: true,
-secure: process.env.NODE_ENV === "production",
+secure: true,
 sameSite: "lax"
 });
 

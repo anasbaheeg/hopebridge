@@ -7,7 +7,7 @@ console.log("Full page URL:", window.location.href);
 console.log("URL search parameters:", window.location.search);
 async function loadCampaign() {
 try {
-const response = await fetch("http://localhost:3000/api/campaigns/approved");
+const response = await fetch("https://localhost:3000/api/campaigns/approved");
 const campaigns = await response.json();
 console.log("Campaign ID from URL:", campaignId);
 console.log("Campaigns from backend:", campaigns);

@@ -1,7 +1,7 @@
 const donationTable = document.getElementById("donation-table");
 async function loadDonations() {
 try {
-const response = await fetch("http://localhost:3000/api/donations/history", {
+const response = await fetch("https://localhost:3000/api/donations/history", {
 credentials: "include"
 });
 const donations = await response.json();

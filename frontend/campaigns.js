@@ -5,7 +5,7 @@ const searchButton = document.querySelector(".filters button");
 
 async function loadCategories() {
 try {
-const response = await fetch("http://localhost:3000/api/categories");
+const response = await fetch("https://localhost:3000/api/categories");
 const categories = await response.json();
 
 categories.forEach(function(category) {
@@ -22,7 +22,7 @@ console.log("Could not load categories");
 
 async function loadCampaigns() {
 try {
-let url = "http://localhost:3000/api/campaigns/approved";
+let url = "https://localhost:3000/api/campaigns/approved";
 
 const search = searchInput.value;
 const categoryId = categorySelect.value;

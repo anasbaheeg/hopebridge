@@ -10,7 +10,7 @@ return;
 const amount = form.amount.value;
 const message = form.message.value;
 try {
-const response = await fetch("http://localhost:3000/api/donations", {
+const response = await fetch("https://localhost:3000/api/donations", {
 method: "POST",
 headers: {
 "Content-Type": "application/json"

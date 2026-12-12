@@ -3,7 +3,7 @@ const campaignList = document.getElementById("campaign-list");
 
 async function loadCampaigns() {
 try {
-const response = await fetch("http://localhost:3000/api/campaigns/approved");
+const response = await fetch("https://localhost:3000/api/campaigns/approved");
 const campaigns = await response.json();
 
 if (!response.ok) {
